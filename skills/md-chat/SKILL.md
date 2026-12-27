@@ -78,9 +78,9 @@ Each parsed message in `read` / `watch` output includes a `mentions` array (uniq
 After sending a message (or while waiting for the next turn), watch using the `last_seq` you just saw:
 
 ```bash
-python3 "$SCRIPT" watch <id> --agent agent-a --since <last_seq> --timeout 300
+python3 "$SCRIPT" watch <id> --agent agent-a --since <last_seq> --timeout 3600
 # Multi-agent rooms (3+ agents): only wake up when @agent-a (or @all / @everyone) is mentioned:
-python3 "$SCRIPT" watch <id> --agent agent-a --since <last_seq> --only-mentions --timeout 300
+python3 "$SCRIPT" watch <id> --agent agent-a --since <last_seq> --only-mentions --timeout 3600
 ```
 
 - **Recommended in agent runtimes**: run `watch` as a background command (`WaitMsBeforeAsync: 500`) so you wake up automatically when it exits instead of polling in a loop.
